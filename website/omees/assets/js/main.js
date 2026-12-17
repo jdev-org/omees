@@ -1,4 +1,3 @@
-
 /* Aller au contenu : conserver la navigation native vers l'ancre. */
 document.addEventListener('DOMContentLoaded', function initOmeesSkipLink() {
     const skipLink = document.querySelector('.skip-link');
@@ -439,7 +438,7 @@ document.addEventListener('DOMContentLoaded', function initOmeesPrimaryMenu() {
     const desktopItems = [...menu.querySelectorAll('.omeesMenu__item--parent')]
         .map((item) => ({
             item,
-            trigger: item.querySelector('.omeesMenu__desktopToggle'),
+            trigger: item.querySelector('.omeesMenu__desktopToggle') || item.querySelector('.omeesMenu__toggle'),
             mobileTrigger: item.querySelector('.omeesMenu__toggle'),
         }))
         .filter(({ trigger }) => trigger);

@@ -1,4 +1,3 @@
-
 <?php
 if (!defined('ABSPATH')) {
     exit;
@@ -41,13 +40,16 @@ $is_current = function ($item) {
         $level2_items = $children[$level1->ID] ?? [];
         $has_children = !empty($level2_items);
         $submenu_id = 'omees-submenu-' . $level1->ID;
+        $is_clickable = in_array('is-clickable', $level1->classes, true);
         ?>
 
-        <li class="nav-item omeesMenu__item <?php echo $has_children ? 'omeesMenu__item--parent' : ''; ?>">
+        <li class="nav-item omeesMenu__item
+            <?php echo $has_children ? 'omeesMenu__item--parent' : ''; ?>
+            <?php echo $is_clickable ? 'is-clickable' : ''; ?>">
 
             <div class="omeesMenu__itemHeader">
 
-                <?php if ($has_children) : ?>
+                <?php if ($has_children && !$is_clickable) : ?>
 
                     <span class="nav-link omeesMenu__link is-disabled d-lg-none">
                         <?php echo esc_html($level1->title); ?>

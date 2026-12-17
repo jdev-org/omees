@@ -2,7 +2,7 @@
 # All configurations parameters may not be available as it depends on datahub version embedded in the plugin.
 
 [global]
-geonetwork4_api_url = "https://geodata.inrae.fr//geonetwork/OMEES/api"
+geonetwork4_api_url = "https://geodata.inrae.fr/geonetwork/OMEES/api"
 web_component_embedder_url = "https://geodata.inrae.fr//geonetwork/OMEES/datahub/wc-embedder.html"
 proxy_path = ""
 
@@ -26,7 +26,7 @@ secondary_color = "#2A818C"
 main_color = "#333333"
 background_color = "#ffffff"
 
-header_background = "center center /cover url('/omees/wp-content/themes/omees/assets/img/OMEES_illustrationCity.svg')"
+header_background = "center center /cover url('https://omees.fr/wp-content/themes/omees/assets/img/OMEES_illustrationCity.svg')"
 # header_background = "center right /cover url('/omees/wp-content/themes/omees/assets/geonetwork/test__datahub.png')"
 header_foreground_color = '#133E5F'
 
@@ -39,6 +39,19 @@ title_font = "Mona Sans"
 # favicon = "assets/favicon.ico"
 
 [search]
+advanced_filters = ['myOrg:thematiquesOmeesFilter', 'myOrg:typeProducteurOmees', 'organization']
+
+[[custom_filter]]
+name = 'myOrg:thematiquesOmeesFilter'
+base_filter = 'keyword'
+include_values = ['eau', 'santé']
+label_key = 'omees.thematique'
+
+[[custom_filter]]
+name = 'myOrg:typeProducteurOmees'
+base_filter = 'keyword'
+include_values = ['collectivité', 'recherche']
+label_key = 'omees.typeProducteur'
 
 [map]
 
@@ -53,7 +66,8 @@ results.sortBy.dateStamp = "Last time someone changed something"
 datahub.header.title.html = "OMEES Catalog "
 search.field.any.placeholder = "hello"
 [translations.fr]
-
+'omees.thematique' = 'Thématique OMEES'
+'omees.typeProducteur' = 'Type de producteur'
 
 
 # datahub.header.title.html = """
@@ -61,9 +75,14 @@ search.field.any.placeholder = "hello"
 # """
 
 datahub.header.title.html = """
-<img  src="/omees/wp-content/themes/omees/assets/geonetwork/test2.svg"/>
+<span class="text-2xl font-bold text-primary">
+    Bienvenue sur GeOMEES
+</span><br>
+<span class="font-bold text-primary">
+    Rechercher un jeu de <span class="highlight highlight-green">données</span>
+</span>
 """
 
 
 
-search.field.any.placeholder = "abeilles, santé, nature en ville ..."
+search.field.any.placeholder = "santé, pollution, nature en ville ..."

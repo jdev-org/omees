@@ -208,6 +208,7 @@ for ($i = 1; $i <= 5; $i++) {
                         <?php the_content(); ?>
 
                         <!-- Recommandations -->
+						<?php if (!empty($recommandations)): ?>
                         <div class="decryptage__highlight bg-info text-white my-4">
                             <div class="decryptageHighlight__title">
                                 <h2>Recommandations</h2>
@@ -215,14 +216,17 @@ for ($i = 1; $i <= 5; $i++) {
                                 </div>
                             <p><?php echo wp_kses_post($recommandations); ?></p>
                         </div>
+						<?php endif; ?>
                         <!-- /. Recommandations -->
 
                         <!-- Pour eller plus loin -->
+						<?php if (!empty($pour_aller_plus_loin)): ?>
                         <div>
                             <hr class="my-5">
                             <h2 >Pour aller plus loin</h2>
                             <div><?php echo wp_kses_post($pour_aller_plus_loin); ?></div>
                         </div>
+						<?php endif; ?>
                         <!-- /. Pour eller plus loin -->
 
                     </div>                

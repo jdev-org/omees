@@ -245,11 +245,14 @@ $linkedin = $options['linkedin_url'] ?? '';
                         wp_nav_menu([
                             'menu'       => 'Footer - bas',
                             'container'  => false,
-                            'menu_class' => 'footer-menu',
+                            'menu_class' => 'footer-menu mb-0',
                         ]);
                         ?>            
                     <p class="mb-0">| &copy; <?php echo esc_html(date('Y')); ?> <?php bloginfo('name'); ?></p>
                 </div>
+				<div class="footer-subBottom">
+					Site conçu à l’initiative des UMRs TETIS et MIVEGEC et de la ville et métropole de Montpellier, financé par la Fondation de l’Avenir et développé par JDEV
+				</div>
             </div>
         </div>
 

@@ -68,8 +68,6 @@ $resources_title = $home_options['resources_title'] ?? '';
 
 get_header(); ?>
 
-<?php get_template_part('template-parts/fixed-icon'); ?>
-
 <div class="site-main" id="omees__home">
 
     <!-- HERO -->
@@ -110,13 +108,16 @@ get_header(); ?>
                     <a href="<?php echo esc_url($presentation_button_url); ?>" class="btn btn-secondary mt-4">
                         <?php echo wp_kses_post($presentation_button_label); ?>
                     </a>
+					<a href="<?php echo esc_url( home_url( '/ressource/atlas-ecosante/' ) ); ?>" class="btn btn-secondary  mt-4">
+        NOS PROJETS <i class="ri-arrow-right-line ms-1" aria-hidden="true"></i>
+    </a>
 
                 </div>
 
 
-                <div class="col-md-5 py-4">
+                <div class="col-md-6 py-4">
 
-                    <a
+                  <!--  <a
                         href="<?php echo esc_url($presentation_map_url); ?>"
                         class="homeMapCard"
                         style="background-image: url('<?php echo esc_url($presentation_map_image); ?>');"
@@ -130,7 +131,18 @@ get_header(); ?>
                             <?php echo wp_kses_post($presentation_map_title); ?>
                         </h3>
 
-                    </a>
+                    </a> -->
+					
+					<div class="homeAtlas">
+    <iframe
+        src="<?php echo esc_url( home_url( '/cartes/?config=apps/omees/ecosante-embed.xml' ) ); ?>"
+        title="Atlas ÉcoSanté Montpellier — carte interactive des projets"
+        loading="lazy"
+        allowfullscreen>
+    </iframe>
+</div>
+					
+					
 
                 </div>
 
@@ -143,7 +155,7 @@ get_header(); ?>
 
     <!-- THÉMATIQUES -->
     <section class="home-themes my-4 py-5 bg-info text-white" id="homeThemes">
-        <div class="container-xxl ">
+        <div class="container-xxl " id="nos_thematiques">
             <h2 class="mb-5 text-center"> <?php echo wp_kses_post($themes_title); ?></h2>
             <div class="homeTheme__grid my-5">
                 <?php

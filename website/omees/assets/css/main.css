@@ -341,7 +341,7 @@ main p > a:focus-visible {
     background-size: contain;
     background-position: bottom;
     background-repeat: no-repeat;
-    min-height: 93vh;
+    min-height: 85vh;
 }
 
 #homeHero .home-scroll {
@@ -367,7 +367,7 @@ main p > a:focus-visible {
 }
 
 #homeHero .home-hero-content {
-    padding: 5em 0;
+    padding: 3em 0;
 }
 
 .hero-title .highlight {
@@ -592,63 +592,106 @@ a.homeTheme__card {
     color: var(--bs-info);
 }
 
-.error404Page {
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    padding: 80px 0 100px;
-    background: #f5f9fb;
-    overflow: hidden;
-}
 
-.error404Page__content {
-    max-width: 900px;
-    margin: 0 auto;
-    text-align: center;
-}
+.errorPage {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        min-height: 100svh;
+    }
 
-.error404Page__visual {
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    height: 230px;
-    margin-bottom: 10px;
-}
+    /* Partie gauche */
+    .errorPage__content {
+        padding: clamp(24px, 2vw, 80px);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+    }
 
-.error404Page__number {
-    color: #e0ebf1;
-    font-size: clamp(9rem, 22vw, 17rem);
-    font-weight: 800;
-    line-height: 1;
-    letter-spacing: -0.08em;
-    user-select: none;
-}
+    .errorPage__message {
+        text-align: center;
+    }
 
-.error404Page__eyebrow {
-    display: inline-block;
-    margin-bottom: 16px;
-    color: #2d657e;
-    font-size: 0.8rem;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-}
+    .errorPage__label {
+        color: var(--bs-secondary);
+        font-size: .8rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: .12em;
+    }
 
-.error404Page__text h1 {
-    margin: 0 0 20px;
-    color: #1d3f60;
-    font-size: clamp(2rem, 4vw, 3rem);
-    font-weight: 700;
-    line-height: 1.2;
-}
+    .errorPage__title {
+        color: #133E5F;
+        font-size: clamp(2.5rem, 4vw, 5rem);
+        font-weight: 700;
+        line-height: 1.2;
+        margin: 0.2em 0 0.8em 0;
+        letter-spacing: -0.04em;
+    }
 
-.error404Page__text p {
-    max-width: 560px;
-    margin: 0 auto;
-    color: #55758d;
-    font-size: 1.125rem;
-    line-height: 1.7;
-}
+    .errorPage__badge {
+        display: inline-block;
+        background: #2A818C;
+        color: #fff;
+        padding: 0em 0.18em 0.08em;
+        border-radius: 1.25em;
+        transform: rotate(5deg);
+        transform-origin: center;
+        line-height: 1;
+        white-space: nowrap;
+    }
+
+    .errorPage__message p {
+        color: #1F617A;
+        font-size: 1.1rem;
+        line-height: 1.6;
+        margin-bottom: 32px;
+    }
+
+    .errorPage__contact {
+        display: inline-flex;
+        gap: 5px;
+        align-items: center;
+        padding: 14px 24px;
+        border-radius: 100px;
+        background: #133E5F;
+        color: white;
+        text-decoration: none;
+        font-weight: 600;
+        transition: background .2s, transform .2s;
+    }
+
+    .errorPage__contact:hover {
+        background: var(--bs-info);
+        transform: translateY(-2px);
+    }
+
+    /* Partie droite */
+    .errorPage__visual {
+        background-color: var(--bs-info);
+        background-repeat: no-repeat;
+        background-position: center right;
+        background-size: cover;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+        .errorPage {
+            grid-template-columns: 1fr;
+        }
+
+        .errorPage__content {
+            min-height: 65svh;
+            gap: 32px;
+        }
+
+        .errorPage__visual {
+            min-height: 35svh;
+        }
+
+        .errorPage__message h1 {
+            font-size: clamp(2.5rem, 5rem, 4rem);
+        }
+    }
 
 .error404Page__actions {
     display: flex;
@@ -663,16 +706,22 @@ a.homeTheme__card {
     border: 1.5px solid #1d3f60;
 }
 
-.error404Page__button--primary,
-.error404Page__button--outline:hover {
+.error404Page__button--primary {
     background: #1d3f60;
     color: #fff;
+}
+
+.error404Page__button--outline:hover {
+    background: #1d3f60;
+    color: #fff;    
+    transform: translateY(-2px);
 }
 
 .error404Page__button--primary:hover {
     background: #2d657e;
     border-color: #2d657e;
     color: #fff;
+    transform: translateY(-2px);
 }
 
 .error404Page__button--outline {
@@ -1697,6 +1746,12 @@ input.search-form__input {
     margin-bottom: 0px!important;
 }
 
+#omees__footer .footer-subBottom {
+    font-size: 0.75em;
+    text-align: center;
+    opacity: .6;
+}
+
 /* 14. Modale PDF */
 
 .exportPdfModal .modal-content {
@@ -1797,6 +1852,10 @@ input.search-form__input {
     #mainNavbar {
         width: 100%;
     }
+	
+	#omees__navHeader .navbar-brand img {
+		height:50px;
+	}
 
     .navbar-toggler {
         display: inline-flex;
@@ -1920,6 +1979,10 @@ input.search-form__input {
     .omeesMenu__groupToggle i {
         transform: rotate(180deg);
     }
+	
+	.subNavbar {
+		padding: 0!important;
+	}
 
     .subNavbar .breadcrumb-item.active {
         display: none;
@@ -1956,7 +2019,7 @@ input.search-form__input {
 
     #homeHero {
         background-size: auto;
-        background-position: 10% bottom;
+        background-position: 10% calc(100% + 2px);
     }
 
     .homeTheme__grid {
@@ -2407,6 +2470,7 @@ input.search-form__input {
         position: absolute;
         inset: 0;
     }
+
 }
 
 /* Accessibilité : réduction des animations */
@@ -2448,4 +2512,101 @@ input.search-form__input {
 gn-datahub {
     position: relative;
     z-index: 1;
+}
+
+/* Contenu éditorial */
+.pageLayout__content {
+    font-size: 1.0625rem;
+    line-height: 1.5;
+}
+
+/* Paragraphes */
+.pageLayout__content p {
+    margin: 0 0 1.5rem;
+}
+
+/* Listes */
+.pageLayout__content ul,
+.pageLayout__content ol {
+    margin: 1.5rem 0 2rem;
+    padding-left: 2rem;
+}
+
+/* Éléments de liste */
+.pageLayout__content li {
+    padding-left: 0.25rem;
+    margin-bottom: 0.2rem;
+    line-height: 1.65;
+}
+
+/* Titres */
+.pageLayout__content h2 {
+    margin: 2.5rem 0 1rem;
+    line-height: 1.25;
+}
+
+.pageLayout__content h2:first-of-type {
+    margin-top: 0;
+}
+
+.pageLayout__content h3 {
+    margin: 2rem 0 1rem;
+    line-height: 1.4;
+}
+
+/* Liens */
+.pageLayout__content a {
+    text-underline-offset: 3px;
+}
+
+/* Dernier élément */
+.pageLayout__content > :last-child {
+    margin-bottom: 0;
+}
+
+/* Dans le menu mobile : description visible sous le lien */
+.omeesMenu__description {
+    display: block;
+    padding: 0 1rem .75rem;
+    color: #52616b;
+    font-size: .875rem;
+    line-height: 1.4;
+}
+
+
+
+
+/* affichage de l'atlas écosanté sur la page d'acceuil */
+.homeAtlas {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    min-height: 500px;
+    overflow: hidden;
+    border-radius: 24px;
+}
+
+.homeAtlas iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+.homeAtlas__link {
+    display: inline-block;
+    margin-top: 12px;
+}
+
+@media (max-width: 767px) {
+    .homeAtlas {
+        aspect-ratio: auto;
+        height: 65vh;
+        min-height: 420px;
+    }
+}
+
+@media (min-width: 992px) {
+    .omeesMenu__item.is-clickable .omeesMenu__toggle {
+        display: inline-flex;
+    }
 }

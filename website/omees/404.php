@@ -1,22 +1,25 @@
 <?php get_header(); ?>
 
-<div id="main-content" class="error404Page">
+    <div class="errorPage" class="error404Page">
 
-    <div class="container">
+        <section class="errorPage__content">
 
-        <div class="error404Page__content">
-            <span class="error404Page__eyebrow">
-                    OMEES
-                </span>
-            <div class="error404Page__visual" aria-hidden="true">
-                <span class="error404Page__number">404</span>
-                
+            <div class="errorPage__logo">
+                <?php $logo = wp_get_attachment_url(get_option('omees_theme_options', [])['nav_logo'] ?? 0); ?>
+                                <img
+                                    src="<?= esc_url($logo) ?>"
+                                    alt="Logo OMEES"
+                                    height="35"
+                                />
             </div>
 
-            <div class="error404Page__text">
+            <div class="errorPage__message">
+                <span class="errorPage__label">
+                    Erreur 404
+                </span>
 
-                <h1>
-                    Oups, cette page est introuvable.
+                <h1 class="errorPage__title">
+                    Oups, cette page s'est perdue dans la <span class="errorPage__badge">nature</span>
                 </h1>
 
                 <p>
@@ -44,9 +47,7 @@
 
                 </div>
 
-            </div>
-
-            <div class="error404Page__search">
+                <div class="error404Page__search">
 
                 <p>Vous recherchez quelque chose en particulier ?</p>
 
@@ -74,11 +75,15 @@
                 </form>
 
             </div>
+            </div>
+            
+<div></div>
 
-        </div>
+        </section>
 
-    </div>
+        <div class="errorPage__visual" style="background-image: url('<?php echo esc_url(get_theme_file_uri('assets/img/OMEES_illustrationCity_square.svg')); ?>');"></div>
 
 </div>
+
 
 <?php get_footer(); ?>

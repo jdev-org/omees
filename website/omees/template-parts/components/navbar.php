@@ -12,7 +12,7 @@
                             <img
                                 src="<?= esc_url($logo) ?>"
                                 alt="Logo OMEES"
-                                height="35"
+                                height="65"
                             />
                         </a>
                     </div>
@@ -45,7 +45,7 @@
                                 aria-expanded="false"
                                 aria-controls="searchContainer"
                                 aria-haspopup="dialog"
-                                aria-label="<?php esc_attr_e('Ouvrir la recherche', 'mon-theme'); ?>"
+                                aria-label="<?php esc_attr_e('Ouvrir la recherche', 'omees'); ?>"
                             >
                                 <i
                                     class="ri-search-line fs-3"
@@ -63,7 +63,7 @@
                                 data-bs-target="#mainNavbar"
                                 aria-controls="mainNavbar"
                                 aria-expanded="false"
-                                aria-label="<?php esc_attr_e('Afficher le menu', 'mon-theme'); ?>"
+                                aria-label="<?php esc_attr_e('Afficher le menu', 'omees'); ?>"
                             >
                                 <span class="navbar-toggler-icon"></span>
                             </button>
@@ -82,7 +82,7 @@
             class="collapse w-100"
             id="searchContainer"
             role="dialog"
-            aria-label="<?php esc_attr_e('Recherche sur le site', 'mon-theme'); ?>"
+            aria-label="<?php esc_attr_e('Recherche sur le site', 'omees'); ?>"
             aria-hidden="true"
             tabindex="-1"
         >
@@ -97,7 +97,7 @@
                     data-bs-toggle="collapse"
                     data-bs-target="#searchContainer"
                     aria-controls="searchContainer"
-                    aria-label="<?php esc_attr_e('Fermer la recherche', 'mon-theme'); ?>"
+                    aria-label="<?php esc_attr_e('Fermer la recherche', 'omees'); ?>"
                 >
                     <i
                         class="ri-close-line fs-2"
